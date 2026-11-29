@@ -1,0 +1,239 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-family: 'Segoe UI', sans-serif;
+    margin-bottom: 60px;
+}
+
+/* NAVBAR */
+.navbar {
+    background: linear-gradient( to bottom, rgba(255,255,255,0.95), rgba(248,249,250,0.9) ) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 14px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-link {
+    color: #333 !important;
+    position: relative;
+    transition: all 0.3s ease;
+    margin: 0 10px;
+}
+
+    .nav-link:hover {
+        color: #d4af37 !important;
+        transform: translateY(-1px);
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0%;
+        height: 2px;
+        background: linear-gradient( to right, transparent, #d4af37, transparent );
+        transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+.nav-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+.brand-text {
+    color: #d4af37;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* CARDS */
+.card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    color: #212529;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+/* BUTTONS */
+.btn-primary {
+    background-color: #d4af37;
+    border: none;
+    color: black;
+}
+
+    .btn-primary:hover {
+        background-color: #b8962e;
+        color: black;
+    }
+
+.btn-success {
+    background-color: #2d6a4f;
+    border: none;
+}
+
+.btn-danger {
+    background-color: #9b2226;
+    border: none;
+}
+
+.btn-warning {
+    background-color: #e9c46a;
+    border: none;
+    color: black;
+}
+
+.btn-info {
+    background-color: #264653;
+    border: none;
+}
+
+/* TABLES */
+.table {
+    color: #212529;
+}
+
+    .table thead {
+        background-color: #f8f9fa;
+        color: #495057;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .table tbody tr {
+        background-color: #ffffff;
+        transition: 0.3s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: #f1f3f5;
+        }
+
+.table-hover tbody tr:hover td,
+.table-hover tbody tr:hover th {
+    background: #f8f9fa !important;
+    color: #212529 !important;
+    transition: all 0.25s ease;
+}
+
+.table td,
+.table th {
+    border-color: #dee2e6 !important;
+    vertical-align: middle;
+}
+
+/* FORMS */
+.form-control,
+.form-select {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border-color: #d4af37 !important;
+        box-shadow: 0 0 0 0.15rem rgba(212,175,55,0.25) !important;
+    }
+
+    .form-control::placeholder {
+        color: #6c757d !important;
+    }
+
+select option {
+    background-color: white;
+    color: #212529;
+}
+
+/* INPUT GROUP */
+.input-group-text {
+    background: #f8f9fa;
+    border-color: #ced4da;
+    color: #495057;
+}
+
+/* AUTOFILL FIX */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-text-fill-color: #212529 !important;
+    -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* CARET */
+input,
+textarea,
+select {
+    caret-color: #212529;
+}
+
+/* LAYOUT */
+.container,
+.container-fluid {
+    padding-top: 20px;
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.login-card {
+    max-width: 500px;
+    margin: auto;
+    margin-top: 60px;
+}
+
+.blank-space {
+    display: inline-block;
+    width: 40px;
+}

@@ -1,0 +1,31 @@
+﻿@model TailorTrackV.Models.Appointment
+
+<h2>Cancel Appointment</h2>
+
+<form asp-action="Cancel">
+
+    <input type="hidden"
+           asp-for="Id" />
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Cancellation Reason
+        </label>
+
+        <textarea name="cancellationReason"
+                  class="form-control"
+                  rows="4"
+                  required>
+        </textarea>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-danger">
+
+        Cancel Appointment
+
+    </button>
+
+</form>

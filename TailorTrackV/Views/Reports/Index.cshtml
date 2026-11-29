@@ -1,0 +1,30 @@
+﻿<h1 class="mb-4">Reports</h1>
+
+<ul class="list-group">
+
+    <li class="list-group-item">
+        Total Clients:
+        @ViewBag.TotalClients
+    </li>
+
+    <li class="list-group-item">
+        Total Appointments:
+        @ViewBag.TotalAppointments
+    </li>
+
+    <li class="list-group-item">
+        Pending Appointments:
+        @ViewBag.PendingAppointments
+    </li>
+
+    <li class="list-group-item">
+        Finished Orders:
+        @ViewBag.CompletedOrders
+    </li>
+
+    <a asp-action="ExportAppointmentsCsv"
+       class="btn btn-success mt-3">
+        Export CSV
+    </a>
+
+</ul>

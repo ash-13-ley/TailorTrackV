@@ -1,0 +1,113 @@
+﻿@model IEnumerable<TailorTrackV.Models.TailoringOrder>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div class="mb-4">
+    <h1 class="display-6 fw-bold text-light">Orders</h1>
+</div>
+
+<div class="card p-4">
+@if (User.IsInRole("Tailor"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary btn-sm">Create New</a>
+    </p>
+}
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientProfile)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClothingType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DueDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedAt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClientProfile.FullName)
+
+                        @if (!item.ClientProfile.IsActive)
+                        {
+                            <span class="badge bg-secondary ms-1">
+                                Removed
+                            </span>
+                        }
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClothingType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DueDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                    @if (User.IsInRole("Tailor"))
+                    {
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    }
+                    <a asp-action="Details" asp-route-id="@item.Id" class=" btn btn-info btn-sm">Details</a>
+                    @if (User.IsInRole("Tailor"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm(
+            'Are you sure?')">Delete</a>
+                        <a asp-action="UpdateStatus"
+                        asp-route-id="@item.Id"
+                        asp-route-status="Cutting"
+                        class="btn btn-warning btn-sm">
+                            Cutting
+                        </a>
+
+                        <a asp-action="UpdateStatus"
+                        asp-route-id="@item.Id"
+                        asp-route-status="Sewing"
+                        class="btn btn-info btn-sm">
+                            Sewing
+                        </a>
+
+                        <a asp-action="UpdateStatus"
+                        asp-route-id="@item.Id"
+                        asp-route-status="Finished"
+                        class="btn btn-success btn-sm">
+                            Finished
+                        </a>
+                    }
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>

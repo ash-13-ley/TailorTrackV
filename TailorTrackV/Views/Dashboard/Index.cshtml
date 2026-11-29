@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">Tailor Dashboard</h1>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white mb-3">
+            <div class="card-body">
+                <h4>@ViewBag.TotalClients</h4>
+                <p>Total Clients</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white mb-3">
+            <div class="card-body">
+                <h4>@ViewBag.TotalAppointments</h4>
+                <p>Appointments</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark mb-3">
+            <div class="card-body">
+                <h4>@ViewBag.TotalOrders</h4>
+                <p>Total Orders</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-dark text-white mb-3">
+            <div class="card-body">
+                <h4>@ViewBag.CompletedOrders</h4>
+                <p>Finished Orders</p>
+            </div>
+        </div>
+    </div>
+
+</div>

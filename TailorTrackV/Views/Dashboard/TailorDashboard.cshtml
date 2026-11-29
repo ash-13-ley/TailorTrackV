@@ -1,0 +1,123 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="mb-4">
+    <h1 class="display-6 fw-bold text-light">Dashboard</h1>
+</div>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white mb-3 card shadow-sm">
+            <div class="card-body">
+                <h4>@ViewBag.TotalClients</h4>
+                <p>Total Clients</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white mb-3 card shadow-sm">
+            <div class="card-body">
+                <h4>@ViewBag.TotalAppointments</h4>
+                <p>Appointments</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark mb-3 card shadow-sm">
+            <div class="card-body">
+                <h4>@ViewBag.TotalOrders</h4>
+                <p>Total Orders</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-dark text-white mb-3 card shadow-sm">
+            <div class="card-body">
+                <h4>@ViewBag.CompletedOrders</h4>
+                <p>Finished Orders</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@if (ViewBag.RecentActivities != null)
+{
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+                Recent Activity
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            @foreach (var item in ViewBag.RecentActivities)
+            {
+                <div class="border-bottom pb-2 mb-2">
+
+                    <strong>
+                        @item.UserName
+                    </strong>
+
+                    <br />
+
+                    @item.Action
+
+                    <br />
+
+                    <small class="text-muted">
+
+                        @item.Timestamp
+
+                    </small>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="ordersChart"
+        width="400"
+        height="150">
+</canvas>
+
+<script>
+    const ctx =
+        document.getElementById('ordersChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [
+                'Clients',
+                'Appointments',
+                'Orders',
+                'Finished'
+            ],
+            datasets: [{
+                label: 'System Statistics',
+                data: [
+                    @ViewBag.TotalClients,
+                    @ViewBag.TotalAppointments,
+                    @ViewBag.TotalOrders,
+                    @ViewBag.CompletedOrders
+                ],
+                borderWidth: 1
+            }]
+        }
+    });
+</script>

@@ -1,0 +1,138 @@
+﻿@{
+    ViewData["Title"] = "Client Dashboard";
+}
+
+<div class="mb-4">
+    <h1 class="display-6 fw-bold text-dark">My Dashboard</h1>
+</div>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card bg-primary
+                    text-white mb-3 cardshadow-sm">
+            <div class="card-body">
+                <h3>@ViewBag.MyAppointments</h3>
+                <p>Appointments</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success
+                    text-white mb-3 card shadow-sm">
+            <div class="card-body">
+                <h3>@ViewBag.MyOrderCount</h3>
+                <p>Orders</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning
+                    text-dark mb-3 card shadow-sm">
+            <div class="card-body">
+                <h3>@ViewBag.MyMeasurements</h3>
+                <p>Measurements</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>
+                        Active Orders
+                    </h5>
+
+                    <h2>
+                        @ViewBag.ActiveOrders
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>
+                        Completed Orders
+                    </h5>
+
+                    <h2>
+                        @ViewBag.CompletedOrders
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card mt-4">
+
+        <div class="card-header">
+
+            My Orders
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var order in ViewBag.RecentOrders)
+                    {
+                        <tr>
+
+                            <td>
+                                @order.ClothingType
+                            </td>
+
+                            <td>
+                                @order.Status
+                            </td>
+
+                            <td>
+                                @order.CreatedAt.ToShortDateString()
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

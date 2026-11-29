@@ -1,0 +1,72 @@
+﻿@model IEnumerable<TailorTrackV.Models.ClientProfile>
+
+@{
+    ViewData["Title"] = "Client Profiles";
+}
+
+<div class="mb-4">
+    <h1 class="display-6 fw-bold text-light">Client Profile</h1>
+</div>
+
+
+<div class="card p-4">
+    <p>
+        <a asp-action="Create" class="btn btn-primary btn-sm">Create New</a>
+    </p>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.User)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ContactNumber)
+            </th>
+            <th>
+                Email
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @if (!item.IsActive)
+                {
+                <span class="badge bg-secondary me-2">
+                Inactive
+                </span>
+                }
+
+                   @item.FullName
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ContactNumber)
+            </td>
+                    <td>
+                        @item.User?.Email
+                    </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class=" btn btn-info btn-sm">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm(
+            'Are you sure?')">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>

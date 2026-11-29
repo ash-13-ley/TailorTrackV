@@ -1,0 +1,203 @@
+﻿@model IEnumerable<TailorTrackV.Models.Appointment>
+@using TailorTrackV.Models
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<div class="mb-4">
+    <h1 class="display-6 fw-bold text-light">Appointments</h1>
+</div>
+
+<form method="get" class="mb-3">
+
+    <div class="input-group">
+
+        <input type="text"
+               name="searchString"
+               class="form-control"
+               placeholder="Search client..." />
+
+        <button type="submit"
+                class="btn btn-primary">
+            Search
+        </button>
+
+    </div>
+
+</form>
+
+<form method="get" class="row mb-3">
+
+    <div class="col-md-4">
+        <input type="text"
+               name="searchString"
+               class="form-control"
+               placeholder="Search client..." />
+    </div>
+
+    <div class="col-md-4">
+
+        <select name="statusFilter"
+                class="form-select">
+
+            <option value="">
+                All Statuses
+            </option>
+
+            <option value="Pending">
+                Pending
+            </option>
+
+            <option value="Approved">
+                Approved
+            </option>
+
+            <option value="Completed">
+                Completed
+            </option>
+
+            <option value="Cancelled">
+                Cancelled
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <button type="submit"
+                class="btn btn-primary">
+            Filter
+        </button>
+    </div>
+
+
+
+</form>
+<div class="card p-4">
+@if (User.IsInRole("Client"))
+{
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary btn-sm">Create New</a>
+    </p>
+    }
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+
+        No appointments found.
+
+    </div>
+}
+else
+{
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientProfile)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AppointmentDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ServiceType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Notes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedAt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClientProfile.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AppointmentDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ServiceType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Notes)
+            </td>
+            <td>
+                    @if (item.Status == Enums.AppointmentStatus.Pending)
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
+                    }
+                    else if (item.Status == Enums.AppointmentStatus.Approved)
+                    {
+                        <span class="badge bg-success">
+                            Approved
+                        </span>
+                    }
+                    else if (item.Status == Enums.AppointmentStatus.Completed)
+                    {
+                        <span class="badge bg-primary">
+                            Completed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Cancelled
+                        </span>
+                    }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+
+                    @if (User.IsInRole("Tailor"))
+                        {
+                            <a asp-action="Edit" 
+                            asp-route-id="@item.Id"
+                         class="btn btn-warning btn-sm">Edit</a> }
+                        <a asp-action="Details" asp-route-id="@item.Id" class=" btn btn-info btn-sm">Details</a>
+                    @if (User.IsInRole("Tailor"))
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.Id" class=" btn btn-danger btn-sm" onclick="return confirm(
+                        'Are you sure?')">Delete</a>
+                            <a asp-action="Approve"
+                            asp-route-id="@item.Id"
+                            class="btn btn-success btn-sm">
+                                Approve
+                            </a>
+
+                            <a asp-action="Complete"
+                            asp-route-id="@item.Id"
+                       class="btn btn-primary btn-sm">
+                        Complete
+                    </a>
+                    }
+                            @if (item.Status == TailorTrackV.Models.Enums.AppointmentStatus.Pending)
+                            {
+                                <a asp-action="Cancel"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-danger btn-sm">
+
+                                    Cancel
+
+                                </a>
+                            }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+}
+</div>

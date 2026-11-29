@@ -1,0 +1,136 @@
+﻿@model IEnumerable<TailorTrackV.Models.MeasurementCard>
+
+@{
+    ViewData["Title"] = "Measurements";
+}
+
+<div class="mb-4">
+    <h1 class="display-6 fw-bold text-light">Measurements</h1>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div class="card p-4">
+@if (User.IsInRole("Tailor"))
+    {
+<p>
+    <a asp-action="Create" class="btn btn-primary btn-sm">Add Measurement</a>
+</p>
+    }
+
+   
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+
+        No tailoring orders found yet.
+
+    </div>
+}
+else
+{
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+    @if (User.IsInRole("Tailor"))
+    {
+            <th>
+                @Html.DisplayNameFor(model => model.ClientProfile)
+                    </th>
+                }
+                else
+                {
+                    <th>Clothing Type</th>
+                }
+                <th>
+                @Html.DisplayNameFor(model => model.Chest)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Waist)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Hips)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Shoulder)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sleeve)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Neck)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Inseam)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Notes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateRecorded)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+                <tr>
+            @if (User.IsInRole("Tailor"))
+                    {
+                    <td>
+                       @Html.DisplayFor(modelItem => item.ClientProfile.FullName)
+                        </td>
+                    }
+                    else
+                    {
+                        <td>@item.ClothingType</td>
+                    }
+                    <td>
+                @Html.DisplayFor(modelItem => item.Chest)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Waist)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Hips)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Shoulder)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sleeve)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Neck)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Inseam)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Notes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateRecorded)
+            </td>
+            <td>
+        @if (User.IsInRole("Tailor"))
+        {
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a> 
+                    <a asp-action="Details" asp-route-id="@item.Id" class=" btn btn-info btn-sm">Details</a> 
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm(
+            'Are you sure?')">Delete</a>
+        }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+}
+</div>

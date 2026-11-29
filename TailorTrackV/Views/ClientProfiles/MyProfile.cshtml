@@ -1,0 +1,34 @@
+﻿@model TailorTrackV.Models.ClientProfile
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h2>My Profile</h2>
+
+<div class="card">
+    <div class="card-body">
+
+        <p>
+            <strong>Full Name:</strong>
+            @Model.FullName
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            @Model.Address
+        </p>
+
+        <p>
+            <strong>Contact Number:</strong>
+            @Model.ContactNumber
+        </p>
+
+        <a asp-action="EditProfile"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Update Profile
+        </a>
+
+    </div>
+</div>
